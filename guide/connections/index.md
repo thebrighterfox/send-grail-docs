@@ -53,6 +53,24 @@ For situations where SMTP / API providers aren't available.
   <li><a href="/guide/connections/php"><div class="conn-index__logo"><img src="/provider-icons/php.svg" alt="" /><strong>PHP Mail</strong></div><small>Server's built-in mail() function. No credentials. Low deliverability.</small><span class="conn-index__pill">PHP · Easy</span></a></li>
 </ul>
 
+## Sender settings
+
+Every connection has an **Advanced Settings** section under the From fields. What it offers depends on how the provider sends.
+
+| Connection | Force From Email | Return-Path | Force From Name |
+| --- | --- | --- | --- |
+| **Other SMTP**, **PHP** | Shown, on by default | Shown, on by default | Shown, off by default |
+| **API providers** (Resend, Mailgun, Amazon SES, Postmark, SendGrid…) | Not shown | Not shown | Shown, off by default |
+| **Mailbox providers** (Gmail, Outlook, Zoho) | Not shown | Not shown | Shown, off by default |
+
+**Force From Email** sends every email from the connection's From Email, whatever address the plugin that sent it asked for. Leave it on: WordPress and many plugins send as `wordpress@yoursite.com` or as a visitor's address, and an SMTP server that hasn't verified that address refuses it or fails DMARC.
+
+API providers don't need the switch. They verify a whole domain, so SendGrail keeps any sender on the connection's domain and replaces only a sender on another domain. With `mail.example.com` verified, `billing@mail.example.com` goes out as itself and `someone@gmail.com` goes out as the connection's From Email. Mailbox providers always send as the signed-in account, so the switch would change nothing.
+
+**Return-Path** is the bounce address. On Other SMTP and PHP it's set to the From Email, so delivery failures come back to you rather than to the server's own user. API and mailbox providers set their own bounce address, which is how they track bounces, so SendGrail leaves it to them. To use your own domain for bounces there, set it up at the provider, for example a custom MAIL FROM domain in Amazon SES.
+
+**Force From Name** sends every email with the connection's From Name instead of the name the email gives.
+
 ## What you'll need
 
 For every connection, you'll need to be **logged into WordPress as an administrator**. Most providers also require:

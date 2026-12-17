@@ -145,10 +145,10 @@ and a provider that fails a required rule is skipped entirely rather than partia
 | `docs_url` | string | `http`/`https` only |
 | `icon_url` | string | `http`/`https`, or a base64 `data:image/*` URI under 32 KB |
 | `host`, `port`, `encryption` | string / int / string | SMTP defaults; `encryption` is `tls`, `ssl` or `none` |
-| `auth`, `auto_tls`, `return_path` | bool | SMTP behaviour defaults |
+| `auth`, `auto_tls`, `return_path` | bool | SMTP behaviour defaults. `return_path` applies only to `smtp` and `php` providers; an `api` provider sets its own bounce address |
 | `strip_password_whitespace` | bool | Strips spaces from pasted app passwords |
 | `constants` | array | `field => CONSTANT_NAME`, read when the connection's Credential Storage is **wp-config.php Constants**; see below |
-| `fields` | array | Per-field `label`, `hint`, `default`, `hidden`, `locked` |
+| `fields` | array | Per-field `label`, `hint`, `default`, `hidden`, `locked`. Hide `force_from_email` on a provider that always sends as one account, and `return_path` on one that sets its own bounce address |
 | `extra_fields` | array | Extra form controls saved with the connection; see below |
 
 ::: warning Constant names must be namespaced

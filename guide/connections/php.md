@@ -48,6 +48,11 @@ Only three fields are visible (no host, port, credentials — there are none):
 - **From Email:** the address sendmail will use as `From:` header
 - **From Name:** display name
 
+Under **Advanced Settings**:
+- **Force From Email:** ON (send every email from the From Email above)
+- **Force From Name:** OFF (keep the name each email gives)
+- **Return-Path:** ON (passes the From Email to sendmail as the bounce address, so failures come back to you instead of to the server's own user)
+
 Click **Save**.
 
 </div>

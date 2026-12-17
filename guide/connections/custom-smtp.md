@@ -63,6 +63,10 @@ Fill in:
 - **Username:** SMTP username (usually full email address)
 - **Password:** SMTP password
 - **Authentication:** ON (almost always required)
+
+Under **Advanced Settings**:
+- **Force From Email:** ON (send every email from the From Email above)
+- **Force From Name:** OFF (keep the name each email gives)
 - **Auto TLS:** ON (auto-upgrade to TLS when server advertises support)
 - **Return-Path:** ON (set bounce-back address to your From Email)
 
