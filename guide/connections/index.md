@@ -59,15 +59,15 @@ Every connection has an **Advanced Settings** section under the From fields. Wha
 
 | Connection | Force From Email | Return-Path | Force From Name |
 | --- | --- | --- | --- |
-| **Other SMTP**, **PHP** | Shown, on by default | Shown, on by default | Shown, off by default |
-| **API providers** (Resend, Mailgun, Amazon SES, Postmark, SendGrid…) | Not shown | Not shown | Shown, off by default |
+| **Other SMTP**, **PHP**, **Amazon SES** | Shown, on by default | Shown, on by default | Shown, off by default |
+| **Other API providers** (Resend, Mailgun, Postmark, SendGrid…) | Not shown | Not shown | Shown, off by default |
 | **Mailbox providers** (Gmail, Outlook, Zoho) | Not shown | Not shown | Shown, off by default |
 
 **Force From Email** sends every email from the connection's From Email, whatever address the plugin that sent it asked for. Leave it on: WordPress and many plugins send as `wordpress@yoursite.com` or as a visitor's address, and an SMTP server that hasn't verified that address refuses it or fails DMARC.
 
-API providers don't need the switch. They verify a whole domain, so SendGrail keeps any sender on the connection's domain and replaces only a sender on another domain. With `mail.example.com` verified, `billing@mail.example.com` goes out as itself and `someone@gmail.com` goes out as the connection's From Email. Mailbox providers always send as the signed-in account, so the switch would change nothing.
+Amazon SES sends as any address or domain verified in your AWS account, so it has the switch too. Other API providers don't need it. They verify a whole domain, so SendGrail keeps any sender on the connection's domain and replaces only a sender on another domain. With `mail.example.com` verified, `billing@mail.example.com` goes out as itself and `someone@gmail.com` goes out as the connection's From Email. Mailbox providers always send as the signed-in account, so the switch would change nothing.
 
-**Return-Path** is the bounce address. On Other SMTP and PHP it's set to the From Email, so delivery failures come back to you rather than to the server's own user. API and mailbox providers set their own bounce address, which is how they track bounces, so SendGrail leaves it to them. To use your own domain for bounces there, set it up at the provider, for example a custom MAIL FROM domain in Amazon SES.
+**Return-Path** is the bounce address. On Other SMTP and PHP it's set to the From Email, so delivery failures come back to you rather than to the server's own user. On Amazon SES, bounce and complaint notifications are forwarded to the From Email; SES still uses its own bounce domain unless you set up a custom MAIL FROM domain in the SES console. Other API providers and mailbox providers set their own bounce address, which is how they track bounces, so SendGrail leaves it to them.
 
 **Force From Name** sends every email with the connection's From Name instead of the name the email gives.
 
