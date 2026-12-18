@@ -6,7 +6,12 @@ Email routing allows you to send different emails through different SMTP connect
 
 Routing rules are evaluated every time WordPress sends an email. SendGrail inspects the email data and checks it against your defined rules in priority order. The **first matching rule wins** -- its assigned connection is used instead of the default.
 
-If no rules match, the email is sent through the default connection.
+If no rule matches, SendGrail looks for a connection set up for the sender:
+
+1. an enabled connection whose From Email is the email's From address;
+2. otherwise, an enabled connection whose From Email is on the same domain. Providers verify a whole domain, so `billing@example.com` can go out through the connection set up as `hello@example.com` and still send as `billing@`. Subdomains count as different domains.
+
+When the default connection already sends as that address or domain, the default is used. If nothing matches, the email is sent through the default connection.
 
 ::: info
 Routing rules are evaluated in `MailerService.configure()` after the email data (recipients, subject, headers) is fully built but before the email is handed off to the SMTP transport.

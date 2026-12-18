@@ -7,7 +7,8 @@ If the primary connection fails, SendGrail can retry the email through one backu
 When SendGrail attempts to send an email, it follows this sequence:
 
 ```
-1. Default Connection
+1. Connection chosen for the email
+   |  (routing rule, the sender's connection, or the default)
    |
    |-- Success -> Email delivered, log result
    |-- Failure -> log failure --v
@@ -20,7 +21,7 @@ When SendGrail attempts to send an email, it follows this sequence:
 3. Send failure notification (if enabled)
 ```
 
-Each attempt is logged separately. If the fallback is disabled or not set, the email fails after the first attempt.
+Each attempt is logged separately. If the fallback is disabled or not set, the email fails after the first attempt. If the fallback is the connection that just failed, it isn't tried again.
 
 Test emails never use the fallback. A test checks one specific connection, so a fallback success would hide the real error.
 

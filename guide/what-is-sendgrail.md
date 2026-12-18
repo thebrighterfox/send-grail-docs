@@ -49,6 +49,7 @@ Choose a backup connection. If your primary provider fails, SendGrail automatica
 |-----------------|-----------------|
 | PHP             | 8.0+            |
 | WordPress       | 6.0+            |
+| Database        | MySQL, MariaDB or SQLite |
 | PHP Extensions  | OpenSSL, cURL   |
 
 SendGrail works with any hosting environment that supports outbound SMTP connections on standard ports (25, 465, 587, 2525).

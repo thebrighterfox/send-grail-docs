@@ -2,6 +2,30 @@
 
 All notable changes to SendGrail are documented on this page.
 
+## v1.1.0
+
+*Released: 2026-12-18*
+
+### Added
+
+- [Sender-based routing](/features/email-routing#how-it-works) by From email and domain.
+- [Force From Email and Return-Path](/guide/connections/#sender-settings) for Amazon SES.
+- Return-Path for [PHP mail](/guide/connections/php).
+- SQLite support; `pdo_mysql` is no longer required.
+- [Delete data on uninstall](/guide/settings#deleting-sendgrail) setting.
+
+### Changed
+
+- Connections show only the [sender settings](/guide/connections/#sender-settings) their provider supports.
+- API providers send other-domain senders from their own From Email.
+- Updated the plugin framework.
+
+### Fixed
+
+- Force From now applies to emails with their own From.
+- [Fallback](/guide/fallback) no longer retries the connection that just failed.
+- Deleting logs now deletes their open and click records.
+
 ## v1.0.8
 
 *Released: 2026-11-19*
