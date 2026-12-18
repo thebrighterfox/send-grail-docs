@@ -60,6 +60,7 @@ Settings for debugging and connection tuning.
 |----------------------|------------|-----------|-----------------------------------------------------------------------------|
 | Connection Timeout   | Number     | `30`      | Maximum time in seconds to wait for an SMTP connection to be established before timing out. |
 | Debug Mode           | Toggle     | Disabled  | When enabled, detailed SMTP transaction logs are written to the WordPress debug log (`wp-content/debug.log`). Useful for troubleshooting connection issues. |
+| Delete data on uninstall | Toggle | Disabled | When SendGrail is deleted from the Plugins screen, also delete its connections, routes, settings and email logs. |
 
 ::: warning
 **Debug Mode** logs sensitive information including SMTP commands and server responses. Do not leave it enabled in production. Make sure `WP_DEBUG` and `WP_DEBUG_LOG` are enabled in your `wp-config.php` for debug output to appear.
@@ -71,3 +72,16 @@ define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 ```
+
+### Deleting SendGrail
+
+Deactivating SendGrail only stops its scheduled jobs; everything stays. Deleting it keeps your
+data too, unless **Delete data on uninstall** is on. Then deleting the plugin removes:
+
+- every connection, with its saved passwords, API keys and sign-ins
+- email routes and settings
+- the email log, with every open and click recorded on it
+
+This cannot be undone. Leave the switch off if you might install SendGrail again, for example to
+fix a broken update. On a multisite network each site decides for itself: only the sites that turned
+the switch on lose their data.
